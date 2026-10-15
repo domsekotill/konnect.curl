@@ -2,8 +2,16 @@ Changelog
 =========
 
 
+0.3.1 (2026-10-15)
+------------------
+
+Re-upload of 0.3.0 with the correct type stubs
+
+
 0.3.0 (2026-10-11)
 ------------------
+
+_Yanked from PyPI due to type stub package being out-of-sync with the primary package._
 
 ### Added
 
