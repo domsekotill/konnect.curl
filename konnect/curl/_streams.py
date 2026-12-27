@@ -63,7 +63,7 @@ class ReadStream(anyio.abc.ByteReceiveStream):
 			msg = f"invalid maximum number of bytes: {max_bytes}"
 			raise ValueError(msg)
 		updates = self._updates
-		if updates.data is None:
+		if updates.paused:
 			self._handle.pause(pycurl.PAUSE_CONT)  # May call updates.write()
 		if updates.data is None and await self._callback(updates, self._handle) is COMPLETED:
 			assert updates.data is None
@@ -83,6 +83,7 @@ class ReadStream(anyio.abc.ByteReceiveStream):
 class ReadHandler:
 	def __init__(self) -> None:
 		self.data: bytes | None = None
+		self.paused = False
 
 	def has_update(self) -> bool:
 		return self.data is not None
@@ -91,7 +92,8 @@ class ReadHandler:
 		return None
 
 	def write(self, data: memoryview) -> int:
-		if self.data is not None:
+		self.paused = self.data is not None
+		if self.paused:
 			return pycurl.WRITEFUNC_PAUSE
 		self.data = data.tobytes()
 		return len(data)
