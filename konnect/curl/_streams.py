@@ -66,8 +66,7 @@ class ReadStream(anyio.abc.ByteReceiveStream):
 		if updates.paused:
 			self._handle.pause(pycurl.PAUSE_CONT)  # May call updates.write()
 		if updates.data is None and await self._callback(updates, self._handle) is COMPLETED:
-			assert updates.data is None
-			raise anyio.EndOfStream
+			updates.data = b""
 		assert updates.data is not None
 		match updates.data:
 			case b"":
