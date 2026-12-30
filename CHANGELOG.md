@@ -2,6 +2,14 @@ Changelog
 =========
 
 
+0.3.2 (2026-12-31)
+------------------
+
+### Fixed
+
+- Fix an issue with stream pausing and continuing when reading an empty response body
+
+
 0.3.1 (2026-10-15)
 ------------------
 
