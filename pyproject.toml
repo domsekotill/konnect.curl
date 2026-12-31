@@ -41,8 +41,8 @@ name = "Dom Sekotill"
 email = "dom.sekotill@kodo.org.uk"
 
 [project.urls]
-Source = "https://code.kodo.org.uk/konnect/konnect.curl"
-Issues = "https://code.kodo.org.uk/konnect/konnect.curl/-/issues"
+Source = "https://github.com/domsekotill/konnect.curl"
+Issues = "https://github.com/domsekotill/konnect.curl/issues"
 Documentation = "https://docs.kodo.org.uk/konnect.curl"
 Changelog = "https://docs.kodo.org.uk/konnect.curl/changelog.html"
 
