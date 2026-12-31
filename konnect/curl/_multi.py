@@ -62,10 +62,9 @@ class Multi:
 		if what == SocketEvt.REMOVE:
 			assert socket in self._io_events, f"file descriptor {socket} not in events"
 			del self._io_events[socket]
-		elif socket in self._io_events:
-			self._io_events[socket] = what
-		else:
-			self._io_events[socket] = what
+			return
+		# curl will already have ORed all the required flags together
+		self._io_events[socket] = what
 
 	def _add_timer_evt(self, delay: int) -> None:
 		# Callback registered with CURLMOPT_TIMERFUNCTION, registers when the transfer
