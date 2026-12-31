@@ -35,6 +35,10 @@ stub-gen = [
 	"mypy >=1.14",
 	"tomli-w ~=1.0",
 ]
+tests = [
+	"pytest ~=9.0",
+	"pytest-cov",
+]
 
 [[project.authors]]
 name = "Dom Sekotill"
@@ -68,6 +72,10 @@ reportMissingModuleSource = "none"
 reportRedeclaration = "none"
 reportUnknownMemberType = "warning"
 reportUnusedImport = "warning"
+
+
+[tool.pytest.ini_options]
+anyio_mode = "auto"
 
 
 [tool.coverage.run]

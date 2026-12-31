@@ -78,6 +78,7 @@ repos:
     - pyasn1-modules
     - pytest
     - tomli-w ~=1.0
+    - trio ==0.28.0
     - types-pyasn1
     - types-pycurl ~=7.48
     - types-toml
